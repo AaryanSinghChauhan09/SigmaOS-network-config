@@ -1,0 +1,12 @@
+[component]
+name = "sigmaos-network-config"
+kind = "component"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+id = "sigmaos-network-config"
+description = "SigmaOS sigmaos-network-config component"
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
