@@ -1,4 +1,6 @@
-use sigmaos_network_config::{NetworkConfigManager, NetworkInterface, InterfaceType, HostEntry, DnsServer};
+use sigmaos_network_config::{
+    DnsServer, HostEntry, InterfaceType, NetworkConfigManager, NetworkInterface,
+};
 use std::path::PathBuf;
 use std::process;
 
@@ -83,7 +85,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let interfaces = manager.list_interfaces();
             println!("Network Interfaces:");
             for interface in interfaces {
-                println!("  {}: {:?} ({:?}) - {:?}", interface.name, interface.interface_type, interface.status, if interface.is_default { "default" } else { "" });
+                println!(
+                    "  {}: {:?} ({:?}) - {:?}",
+                    interface.name,
+                    interface.interface_type,
+                    interface.status,
+                    if interface.is_default { "default" } else { "" }
+                );
             }
             Ok(())
         }
@@ -108,7 +116,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let interfaces = manager.list_interfaces_by_type(&interface_type);
             println!("Interfaces of type {:?}:", interface_type);
             for interface in interfaces {
-                println!("  {}: {:?} ({:?})", interface.name, interface.interface_type, interface.status);
+                println!(
+                    "  {}: {:?} ({:?})",
+                    interface.name, interface.interface_type, interface.status
+                );
             }
             Ok(())
         }
@@ -212,7 +223,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let hosts = manager.list_hosts();
             println!("Host Entries:");
             for host in hosts {
-                println!("  {}: {} (aliases: {})", host.ip, host.hostname, host.aliases.join(", "));
+                println!(
+                    "  {}: {} (aliases: {})",
+                    host.ip,
+                    host.hostname,
+                    host.aliases.join(", ")
+                );
             }
             Ok(())
         }
@@ -247,7 +263,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let dns_servers = manager.list_dns_servers();
             println!("DNS Servers:");
             for dns in dns_servers {
-                println!("  {}: {} (priority: {}, enabled: {})", dns.id, dns.address, dns.priority, dns.is_enabled);
+                println!(
+                    "  {}: {} (priority: {}, enabled: {})",
+                    dns.id, dns.address, dns.priority, dns.is_enabled
+                );
             }
             Ok(())
         }

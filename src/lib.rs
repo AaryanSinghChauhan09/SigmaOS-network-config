@@ -284,10 +284,7 @@ impl NetworkConfigManager {
             NetworkConfigState::new()
         };
 
-        Ok(Self {
-            state,
-            state_path,
-        })
+        Ok(Self { state, state_path })
     }
 
     /// Saves the current state.
@@ -302,7 +299,9 @@ impl NetworkConfigManager {
 
     /// Adds a network interface.
     pub fn add_interface(&mut self, interface: NetworkInterface) -> Result<(), NetworkConfigError> {
-        self.state.interfaces.insert(interface.name.clone(), interface);
+        self.state
+            .interfaces
+            .insert(interface.name.clone(), interface);
         self.state.updated_at = Utc::now();
         Ok(())
     }
@@ -332,7 +331,10 @@ impl NetworkConfigManager {
     }
 
     /// Lists interfaces by type.
-    pub fn list_interfaces_by_type(&self, interface_type: &InterfaceType) -> Vec<&NetworkInterface> {
+    pub fn list_interfaces_by_type(
+        &self,
+        interface_type: &InterfaceType,
+    ) -> Vec<&NetworkInterface> {
         self.state
             .interfaces
             .values()
@@ -517,8 +519,14 @@ mod tests {
         manager.add_interface(interface2).unwrap();
 
         manager.set_default_interface("eth0").unwrap();
-        assert!(manager.get_interface("eth0").unwrap().is_default_interface());
-        assert!(!manager.get_interface("wlan0").unwrap().is_default_interface());
+        assert!(manager
+            .get_interface("eth0")
+            .unwrap()
+            .is_default_interface());
+        assert!(!manager
+            .get_interface("wlan0")
+            .unwrap()
+            .is_default_interface());
     }
 
     #[test]
