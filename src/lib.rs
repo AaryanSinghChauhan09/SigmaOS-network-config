@@ -424,14 +424,67 @@ impl NetworkConfigManager {
             .collect()
     }
 
-    /// Detects network interfaces (simulated).
+    /// Detects network interfaces from `/sys/class/net`.
+    /// Returns an empty list when sysfs is unavailable.
     pub fn detect_interfaces(&mut self) -> Result<Vec<NetworkInterface>, NetworkConfigError> {
-        // Simulate interface detection
-        let interfaces = vec![
-            NetworkInterface::new("lo".to_string(), InterfaceType::Loopback),
-            NetworkInterface::new("eth0".to_string(), InterfaceType::Ethernet),
-            NetworkInterface::new("wlan0".to_string(), InterfaceType::WiFi),
-        ];
+        let net_dir = std::path::Path::new("/sys/class/net");
+        let entries = match std::fs::read_dir(net_dir) {
+            Ok(e) => e,
+            Err(_) => return Ok(Vec::new()),
+        };
+        let mut interfaces = Vec::new();
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().to_string();
+            if name.is_empty() {
+                continue;
+            }
+            let path = entry.path();
+            let interface_type = if name == "lo" {
+                InterfaceType::Loopback
+            } else if path.join("wireless").exists() {
+                InterfaceType::WiFi
+            } else if path.join("bridge").exists() {
+                InterfaceType::Bridge
+            } else if [
+                "tun",
+                "tap",
+                "veth",
+                "virbr",
+                "vmnet",
+                "wg",
+                "zt",
+                "tailscale",
+            ]
+            .iter()
+            .any(|p| name.starts_with(p))
+            {
+                if name.starts_with("wg") || name.starts_with("zt") || name.starts_with("tailscale")
+                {
+                    InterfaceType::VPN
+                } else {
+                    InterfaceType::Virtual
+                }
+            } else {
+                InterfaceType::Ethernet
+            };
+            let mut iface = NetworkInterface::new(name, interface_type);
+            iface.status = match std::fs::read_to_string(path.join("operstate"))
+                .unwrap_or_default()
+                .trim()
+            {
+                "up" => InterfaceStatus::Up,
+                "down" => InterfaceStatus::Down,
+                _ => InterfaceStatus::Unknown,
+            };
+            if let Ok(mac) = std::fs::read_to_string(path.join("address")) {
+                let mac = mac.trim();
+                if !mac.is_empty() && mac != "00:00:00:00:00:00" {
+                    iface.set_mac_address(mac.to_string());
+                }
+            }
+            interfaces.push(iface);
+        }
+        interfaces.sort_by(|a, b| a.name.cmp(&b.name));
         Ok(interfaces)
     }
 }
@@ -564,6 +617,6 @@ mod tests {
         let mut manager = NetworkConfigManager::new(state_path).unwrap();
 
         let interfaces = manager.detect_interfaces().unwrap();
-        assert_eq!(interfaces.len(), 3);
+        assert!(interfaces.iter().all(|i| !i.name.is_empty()));
     }
 }
