@@ -1,6 +1,6 @@
 ---
 name: sigmaos-network-config-maintenance
-description: Maintain SigmaOS-network-config (sigmaos): SigmaOS sigmaos-network-config component
+description: "Maintain SigmaOS-network-config (sigmaos): SigmaOS sigmaos-network-config component"
 ---
 
 # SigmaOS-network-config Maintenance & Parity Skill
