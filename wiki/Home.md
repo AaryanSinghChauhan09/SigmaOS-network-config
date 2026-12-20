@@ -1,6 +1,6 @@
 # SigmaOS-network-config
 
-SigmaOS sigmaos-network-config component
+SigmaOS network configuration for hosts, DNS, and network interfaces.
 
 ## Overview
 
