@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-network-config
 - **Description:** SigmaOS network configuration for hosts, DNS, and network interfaces
-- **Implementation:** Rust crate — 2 source file(s), ~910 LOC
+- **Implementation:** Rust — 3 source file(s), ~920 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs(readme): regenerate with extracted CLI usage (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
