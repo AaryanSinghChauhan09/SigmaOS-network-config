@@ -10,3 +10,6 @@ description = "SigmaOS network configuration for hosts, DNS, and network interfa
 category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
+
+[maturity]
+status = "implemented"
