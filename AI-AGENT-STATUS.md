@@ -7,17 +7,17 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-network-config
-- **Description:** SigmaOS sigmaos-network-config component
+- **Description:** SigmaOS network configuration for hosts, DNS, and network interfaces
 - **Implementation:** Rust crate — 2 source file(s), ~910 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
+- **Last commit:** docs(component): replace templated COMPONENT.toml description with real component description (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-network-config.git
-- **Unpushed commits:** 0
+- **Unpushed commits:** 2
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** —
