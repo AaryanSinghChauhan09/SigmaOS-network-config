@@ -3,7 +3,7 @@ name = "sigmaos_network_config"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: network-config"
+description = "SigmaOS network configuration for hosts, DNS, and network interfaces"
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
