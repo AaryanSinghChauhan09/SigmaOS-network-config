@@ -1,5 +1,5 @@
 [component]
-name = "sigmaos-network-config"
+name = "SigmaOS-network-config"
 kind = "component"
 version = "0.1.0"
 license = "GPL-3.0-or-later"
