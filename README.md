@@ -2,7 +2,7 @@
 
 - **Description:** SigmaOS network configuration for hosts, DNS, and network interfaces
 - **Kind:** component
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~910 non-empty LOC
 - **Tests:** `tests/` present
 - **Depends on:** `SigmaOS-system`
