@@ -2,6 +2,7 @@
 name = "SigmaOS-network-config"
 kind = "component"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 id = "sigmaos-network-config"
 description = "SigmaOS network configuration for hosts, DNS, and network interfaces"
